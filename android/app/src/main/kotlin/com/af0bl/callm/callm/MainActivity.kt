@@ -1,4 +1,4 @@
-package com.example.callm
+package com.af0bl.callm.callm
 
 import io.flutter.embedding.android.FlutterActivity
 

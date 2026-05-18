@@ -6,7 +6,17 @@ version: 0.1.0+1
 dependencies:
   flutter:
     sdk: flutter
+  flutter_riverpod: ^3.2.1
+
+  # Camera & QR scanning
   camera: ^0.12.0+1
+  image_picker: ^1.2.2
+  mobile_scanner: ^7.2.0
+
+  # Image processing / resize
+  image: ^4.8.0
+  flutter_local_notifications: ^21.0.0
+  path_provider: ^2.1.5
 
 environment:
   sdk: '^3.11.0'
