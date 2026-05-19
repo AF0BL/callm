@@ -1,6 +1,6 @@
 name: callm
 description: p2p wifi project calendar
-publish_to: 'none'
+publish_to: none
 version: 0.1.0+1
 
 dependencies:
@@ -19,4 +19,4 @@ dependencies:
   path_provider: ^2.1.5
 
 environment:
-  sdk: '^3.11.0'
+  sdk: ^3.11.0
