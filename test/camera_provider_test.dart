@@ -30,7 +30,7 @@ void main() {
       final result = container.read(mediaProcessProvider(paths));
 
       expect(result.fullPath, contains('/full/'));
-      expect(result.syncPath, contains('/sync/'));
+      expect(result.smallPath, contains('/sync/'));
       // For now we only verify the provider returns a valid structure.
     });
   });

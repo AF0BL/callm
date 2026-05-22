@@ -2,7 +2,7 @@
 
 ## Project Setup & Tooling
 - [ ] Initialize flat, behavior-based layout (`lib/model`, `lib/sync`, `lib/camera`, `lib/media`, `lib/providers`, `lib/ui`)
-- [ ] Configure `pubspec.yaml` with approved dependencies (`flutter_riverpod`, `http`, `image_picker`, `mobile_scanner`, `image`, `flutter_local_notifications`, `path_provider`, `workmanager`)
+- [x] Configure `pubspec.yaml` with approved dependencies (`flutter_riverpod`, `http`, `image_picker`, `mobile_scanner`, `image`, `flutter_local_notifications`, `path_provider`, `workmanager`)
 - [x] Set up Vim LSP (`dartls`), formatting, and terminal workflow
 - [ ] Add `.editorconfig` and `analysis_options.yaml` for consistent style
 
@@ -45,9 +45,9 @@
 
 ## Future Work
 - [ ] Migrate `DeviceId` → `User` (local display name mapping)
+- [ ] QR code includes human readable user and calendar names
 - [ ] Rename `Calendar` → `Project`; add `Comment`, `Progress`, `Report` log subtypes
 - [ ] Implement WebRTC for cross-NAT/cross-network sync
 - [ ] Add photo crop/center UI feature
 - [ ] Optimize memory/CPU during resize (move to `Isolate`)
 - [ ] Add user-configurable sync toggle per calendar
-
