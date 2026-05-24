@@ -7,7 +7,7 @@ import '../lib/providers/camera_provider.dart';
 void main() {
   group('QrProvider', () {
     test('parses valid QR link via provider', () {
-      final container = ProviderContainer();
+      final container = ProviderContainer.test();
       final result = container.read(qrParseProviderFamily('callm://sync?device=D1&cal=C1'));
       expect(result, isA<QrPeerInfo>());
       final peer = result as QrPeerInfo;
@@ -17,7 +17,7 @@ void main() {
     });
 
     test('returns null for invalid QR link', () {
-      final container = ProviderContainer();
+      final container = ProviderContainer.test();
       final result = container.read(qrParseProviderFamily('invalid://link'));
       expect(result, isNull);
     });
@@ -25,7 +25,7 @@ void main() {
 
   group('MediaProvider', () {
     test('exposes paths and respects sync size limit', () {
-      final container = ProviderContainer();
+      final container = ProviderContainer.test();
       final paths = ImageProcessor.generatePaths('test.jpg');
       final result = container.read(mediaProcessProvider(paths));
 

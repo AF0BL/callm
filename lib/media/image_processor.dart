@@ -10,8 +10,8 @@ class ImageProcessor {
   static ProcessedImagePaths generatePaths(String originalName) {
     final base = originalName.split('.').first;
     return ProcessedImagePaths(
-      fullPath: 'full/${base}_full.jpg',
-      smallPath: 'sync/${base}_small.jpg',
+      fullPath: '/full/${base}_full.jpg',
+      smallPath: '/sync/${base}_small.jpg',
     );
   }
 }
