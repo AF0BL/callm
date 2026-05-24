@@ -8,7 +8,7 @@
 
 ## Clean up scaffolding
 - [ ] LogEntry should expose an ordering/deduplication field like "20260522T140000Z-33cbc522"
-- [ ] SyncEngine.subscribeCalendar should not clobber existing subscriptions
+- [x] SyncEngine.subscribeCalendar should not clobber existing subscriptions
 - [ ] Calendar.id should get a first class datatype, even if it's just an alias to String
 - [ ] SyncState should likewise contain first class datatypes, probably Set<CalendarId> subscribedCalendars; Map<CalendarId, CalendarTip> currentTips; List<CalendarTip> pendingNotifications; List<CalendarTip> pendingUploads.
 

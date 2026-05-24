@@ -22,7 +22,6 @@ void main() {
   group('SyncEngine', () {
     late SyncEngine engine;
     late ProviderContainer container;
-    late SyncStateNotifier SSN ;
 
     setUp(() {
       container = ProviderContainer.test();
@@ -52,6 +51,19 @@ void main() {
       expect(state.currentTips[calId], equals('tip-x'));
       expect(state.pendingNotifications.contains(calId), isTrue);
     });
+
+    test('subscribeCalendar accumulates subscriptions without clobbering', () async {
+      final notifier = container.read(syncStateProvider.notifier);
+
+      notifier.subscribeCalendar('cal-A');
+      expect(container.read(syncStateProvider).subscribedCalendars, contains('cal-A'));
+
+      notifier.subscribeCalendar('cal-B');
+      final state = container.read(syncStateProvider);
+      expect(state.subscribedCalendars, hasLength(2));
+      expect(state.subscribedCalendars, containsAll(['cal-A', 'cal-B']));
+    });
+
   });
 }
 
