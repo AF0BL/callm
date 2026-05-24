@@ -4,6 +4,7 @@ import '../lib/model/log_entry.dart';
 import '../lib/sync/sync_engine.dart';
 import '../lib/sync/sync_state.dart';
 import '../lib/providers/sync_provider.dart';
+import '../lib/providers/tip_provider.dart';
 
 void main() {
   group('SyncState', () {
@@ -25,18 +26,16 @@ void main() {
 
     setUp(() {
       container = ProviderContainer.test();
-      SSN = SyncStateNotifier();
       engine = SyncEngine(
         tipStore: container.read(tipStoreProvider),
-        stateNotifier: SSN,
+        stateNotifier: container.read(syncStateProvider.notifier),
       );
 
     });
     test('subscribing to a calendar updates state', () async {
       final initialState = container.read(syncStateProvider);
       expect(initialState.subscribedCalendars, isEmpty);
-
-      SSN.subscribeCalendar('cal-2');
+      container.read(syncStateProvider.notifier).subscribeCalendar('cal-2');
       final newState = container.read(syncStateProvider);
       expect(newState.subscribedCalendars, contains('cal-2'));
     });

@@ -19,6 +19,7 @@
 - [ ] Define immutable `SyncState` model (current tips, subscribed calendars, pending uploads, connection status)
 - [ ] Create `SyncEngine` class wrapping `TipStore`, P2P client/server, and backoff logic
 - [ ] Expose via `StateNotifierProvider<SyncEngine, SyncState>`
+- [ ] Make sure data storage survives app exiting
 
 ### UI, Routing & Deep Links
 - [ ] Test deep-link routing: verify `callm://calendar/{id}` resolves to "view comment" route; invalid payloads fallback to overview. Verify back-stack behavior (no dead ends/leaks).

@@ -1,4 +1,3 @@
-// Is this now entirely unused after migrating riverpod 2 to 3?
 class SyncState {
   final Set<String> subscribedCalendars;
   final Map<String, String> currentTips;

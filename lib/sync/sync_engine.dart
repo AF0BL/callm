@@ -1,5 +1,4 @@
-import 'package:callm/providers/sync_provider.dart';
-
+import '../providers/sync_provider.dart';
 import '../model/log_entry.dart';
 import '../sync/tip_store.dart';
 
