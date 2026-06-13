@@ -5,8 +5,8 @@ import '../lib/media/image_processor.dart';
 import '../lib/providers/camera_provider.dart';
 
 void main() {
-  group('QrProvider', () {
-    test('parses valid QR link via provider', () {
+group('QrProvider', () {
+  test('parses valid QR link via provider', () {
       final container = ProviderContainer.test();
       final result = container.read(qrParseProviderFamily('callm://sync?device=D1&cal=C1'));
       expect(result, isA<QrPeerInfo>());

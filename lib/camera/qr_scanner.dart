@@ -9,7 +9,7 @@ class QrScanner {
     if (!raw.startsWith('callm://sync')) return null;
     final uri = Uri.parse(raw);
     final device = uri.queryParameters['device'];
-    final cal = uri.queryParameters['cal'];
+      final cal = uri.queryParameters['cal'];
     if (device == null || cal == null) return null;
     return QrPeerInfo(deviceId: device, calendarId: cal);
   }

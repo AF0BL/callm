@@ -4,7 +4,7 @@ import '../lib/model/calendar.dart';
 
 void main() {
   group('DeviceId', () {
-    test('generates unique IDs', () {
+     test('generates unique IDs', () {
       final id1 = DeviceId.generate();
       final id2 = DeviceId.generate();
       expect(id1, isNot(equals(id2)));
@@ -32,4 +32,3 @@ void main() {
     });
   });
 }
-
