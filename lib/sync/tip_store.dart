@@ -1,15 +1,22 @@
+import 'package:callm/model/calendar.dart';
+
 import '../model/log_entry.dart';
 
 enum TipComparison { equal, ahead, behind }
 
 class TipStore {
-  final Map<String, String> _tips = {}; // calendarId -> latest entry id
+  final Map<CalendarId, CalendarTip> _tips =
+      {}; // calendarId -> latest entry id
 
-  void append(String calendarId, LogEntry entry) {
-    _tips[calendarId] = entry.id;
+  // TODO return CalendarTip
+  void append(CalendarId calendarId, LogEntry entry) {
+    _tips[calendarId] = CalendarTip(
+      contentHash: entry.contentHash,
+      timestamp: entry.createdAt,
+    );
   }
 
-  String? getTip(String calendarId) => _tips[calendarId];
+  CalendarTip? getTip(CalendarId calId) => _tips[calId];
 
   static TipComparison compareTips(String localTip, String remoteTip) {
     if (localTip == remoteTip) return TipComparison.equal;
@@ -21,4 +28,3 @@ class TipStore {
     return TipComparison.ahead;
   }
 }
-

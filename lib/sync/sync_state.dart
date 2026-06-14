@@ -1,8 +1,10 @@
+import '../model/calendar.dart';
+
 class SyncState {
-  final Set<String> subscribedCalendars;
-  final Map<String, String> currentTips;
-  final List<String> pendingNotifications;
-  final List<String> pendingUploads;
+  final Set<CalendarId> subscribedCalendars;
+  final Map<CalendarId, CalendarTip> currentTips;
+  final List<CalendarTip> pendingNotifications;
+  final List<CalendarTip> pendingUploads;
 
   const SyncState({
     this.subscribedCalendars = const {},
@@ -12,10 +14,10 @@ class SyncState {
   });
 
   SyncState copyWith({
-    Set<String>? subscribedCalendars,
-    Map<String, String>? currentTips,
-    List<String>? pendingNotifications,
-    List<String>? pendingUploads,
+    Set<CalendarId>? subscribedCalendars,
+    Map<CalendarId, CalendarTip>? currentTips,
+    List<CalendarTip>? pendingNotifications,
+    List<CalendarTip>? pendingUploads,
   }) {
     return SyncState(
       subscribedCalendars: subscribedCalendars ?? this.subscribedCalendars,
@@ -25,4 +27,3 @@ class SyncState {
     );
   }
 }
-

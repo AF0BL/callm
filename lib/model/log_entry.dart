@@ -1,6 +1,8 @@
+import '../model/calendar.dart';
+
 class LogEntry {
   final String id;
-  final String calendarId;
+  final CalendarId calendarId;
   final Map<String, dynamic> data;
   final DateTime createdAt;
 
@@ -10,4 +12,8 @@ class LogEntry {
     required this.data,
     required this.createdAt,
   });
+  String get contentHash {
+    // TODO: sha256 or similar of data
+    return "abc123";
+  }
 }
