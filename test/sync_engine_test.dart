@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
 import '../lib/model/log_entry.dart';
 import '../lib/sync/sync_engine.dart';
 import '../lib/sync/sync_state.dart';
 import '../lib/providers/sync_provider.dart';
 import '../lib/providers/tip_provider.dart';
 import '../lib/model/calendar.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('SyncState', () {
@@ -71,17 +71,18 @@ void main() {
       'subscribeCalendar accumulates subscriptions without clobbering',
       () async {
         final notifier = container.read(syncStateProvider.notifier);
-
-        notifier.subscribeCalendar('cal-A');
+        final calA = CalendarId("cal-A");
+        final calB = CalendarId("cal-B");
+        notifier.subscribeCalendar(calA);
         expect(
           container.read(syncStateProvider).subscribedCalendars,
-          contains('cal-A'),
+          contains(calA),
         );
 
-        notifier.subscribeCalendar('cal-B');
+        notifier.subscribeCalendar(calB);
         final state = container.read(syncStateProvider);
         expect(state.subscribedCalendars, hasLength(2));
-        expect(state.subscribedCalendars, containsAll(['cal-A', 'cal-B']));
+        expect(state.subscribedCalendars, containsAll([calA, calB]));
       },
     );
   });

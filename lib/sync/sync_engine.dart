@@ -19,7 +19,11 @@ class SyncEngine {
 
   Future<void> receiveLogEntry(CalendarId calendarId, LogEntry entry) async {
     _tipStore.append(calendarId, entry);
-    _notifier.updateTips({calendarId: entry.calendarId});
-    _notifier.addPendingNotification(calendarId);
+    final CalendarTip tip = CalendarTip(
+      contentHash: entry.contentHash,
+      timestamp: entry.createdAt,
+    );
+    _notifier.updateTips({calendarId: tip});
+    _notifier.addPendingNotification(tip);
   }
 }

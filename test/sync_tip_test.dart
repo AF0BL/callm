@@ -7,7 +7,10 @@ import '../lib/sync/tip_store.dart';
 void main() {
   group('LogEntry', () {
     test('constructs LogEntry based on calendarId', () {
-      final cal = Calendar(id: 'cal-1', ownerId: DeviceId('owner-a'));
+      final cal = Calendar(
+        id: CalendarId('cal-1'),
+        ownerId: DeviceId('owner-a'),
+      );
       final entry = LogEntry(
         id: 'entry-001',
         calendarId: cal.id,
@@ -28,9 +31,15 @@ void main() {
     });
 
     test('appends entry and sets tip to its id', () {
-      final cal = Calendar(id: 'cal-1', ownerId: DeviceId('owner-a'));
+      final cal = Calendar(
+        id: CalendarId('cal-1'),
+        ownerId: DeviceId('owner-a'),
+      );
       final e = LogEntry(
-        id: 'e1', calendarId: cal.id, data: {}, createdAt: DateTime.utc(2025),
+        id: 'e1',
+        calendarId: cal.id,
+        data: {},
+        createdAt: DateTime.utc(2025),
       );
 
       store.append(cal.id, e);
@@ -38,19 +47,27 @@ void main() {
     });
 
     test('tip updates to latest appended entry id', () {
-      final cal = Calendar(id: 'cal-2', ownerId: DeviceId('owner-a'));
+      final cal = Calendar(
+        id: CalendarId('cal-2'),
+        ownerId: DeviceId('owner-a'),
+      );
       final e1 = LogEntry(
-        id: 'e1', calendarId: cal.id, data: {}, createdAt: DateTime.utc(2025),
+        id: 'e1',
+        calendarId: cal.id,
+        data: {},
+        createdAt: DateTime.utc(2025),
       );
       final e2 = LogEntry(
-        id: 'e2', calendarId: cal.id, data: {}, createdAt: DateTime.utc(2025).add(Duration(hours: 1)),
+        id: 'e2',
+        calendarId: cal.id,
+        data: {},
+        createdAt: DateTime.utc(2025).add(Duration(hours: 1)),
       );
       store.append(cal.id, e2);
       expect(store.getTip(cal.id), equals('e2'));
 
       store.append(cal.id, e1);
       expect(store.getTip(cal.id), equals('e1'));
-
     });
 
     test('compareTips returns equal when tips match', () {

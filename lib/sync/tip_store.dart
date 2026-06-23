@@ -1,4 +1,4 @@
-import 'package:callm/model/calendar.dart';
+import '../model/calendar.dart';
 
 import '../model/log_entry.dart';
 

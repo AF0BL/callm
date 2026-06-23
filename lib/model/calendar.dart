@@ -2,7 +2,7 @@ import 'device_id.dart';
 import 'package:uuid/uuid.dart';
 
 class Calendar {
-  final String id;
+  final CalendarId id;
   final DeviceId ownerId;
 
   const Calendar({required this.id, required this.ownerId});
